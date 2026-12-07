@@ -1,4 +1,4 @@
-name: Update Bento Cards & Pulse Wave
+name: Update Releases & Recent Commits
 
 on:
   schedule:
@@ -9,14 +9,14 @@ on:
     branches:
       - main
     paths:
-      - "scripts/**"
+      - "scripts/update-profile.mjs"
       - ".github/workflows/update-profile.yml"
 
 permissions:
   contents: write
 
 jobs:
-  update-profile-visuals:
+  sync-profile:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout profile repository
@@ -27,20 +27,20 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Generate 2x2 Bento project cards & Pulse Sweep Wave SVGs
+      - name: Sync latest releases & recent commits
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
         run: node scripts/update-profile.mjs
 
-      - name: Commit updated visuals if changed
+      - name: Commit updated README if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [[ -n "$(git status --porcelain)" ]]; then
-            git add README.md assets/
-            git commit -m "chore(profile): refresh bento cards & pulse sweep wave SVGs"
+            git add README.md
+            git commit -m "chore(profile): sync latest releases & recent commits"
             git push
           else
-            echo "No visual updates to commit."
+            echo "No profile updates to commit."
           fi

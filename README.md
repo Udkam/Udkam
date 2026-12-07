@@ -1,18 +1,35 @@
-<!-- BENTO-GRID:START -->
-<div align="center">
-  <a href="https://github.com/Udkam/wukong-codex-theme"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-1-light.svg" /><img alt="wukong-codex-theme" src="./assets/cards/card-1-dark.svg" width="49%" /></picture></a>&nbsp;<a href="https://github.com/Udkam/ruzsa-square-difference-research"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-2-light.svg" /><img alt="ruzsa-square-difference-research" src="./assets/cards/card-2-dark.svg" width="49%" /></picture></a>
-  <br />
-  <a href="https://github.com/Udkam/antigravity-liquid-glass"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-3-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-3-light.svg" /><img alt="antigravity-liquid-glass" src="./assets/cards/card-3-dark.svg" width="49%" /></picture></a>&nbsp;<a href="https://github.com/Udkam/MyWeb"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-4-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-4-light.svg" /><img alt="MyWeb" src="./assets/cards/card-4-dark.svg" width="49%" /></picture></a>
-</div>
-<!-- BENTO-GRID:END -->
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/wave-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/wave-light.svg" />
-    <img alt="GitHub Contributions Pulse Sweep Wave" src="./assets/wave-dark.svg" width="100%" />
-  </picture>
-</div>
+<!-- DYNAMIC-GRID:START -->
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="50%">Latest Releases</th>
+      <th align="left" width="50%">Recent Commits</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td valign="top">
+        <ul>
+          <li><a href="https://github.com/Udkam/antigravity-liquid-glass/releases/tag/v1.2.1"><strong>antigravity-liquid-glass</strong> <code>v1.2.1</code></a> · 2026-12-07</li>
+          <li><a href="https://github.com/Udkam/ruzsa-square-difference-research/releases/tag/v0.2.0"><strong>ruzsa-square-difference-research</strong> <code>v0.2.0</code></a> · 2026-12-07</li>
+          <li><a href="https://github.com/Udkam/ruzsa-square-difference-research/releases/tag/v0.1.0"><strong>ruzsa-square-difference-research</strong> <code>v0.1.0</code></a> · 2026-12-07</li>
+          <li><a href="https://github.com/Udkam/antigravity-liquid-glass/releases/tag/v1.2.0"><strong>antigravity-liquid-glass</strong> <code>v1.2.0</code></a> · 2026-12-06</li>
+          <li><a href="https://github.com/Udkam/wukong-codex-theme/releases/tag/v0.18.18"><strong>wukong-codex-theme</strong> <code>v0.18.18</code></a> · 2026-12-04</li>
+        </ul>
+      </td>
+      <td valign="top">
+        <ul>
+          <li><a href="https://github.com/Udkam/antigravity-liquid-glass/commit/4d6b57c78aff8cfd1c1d9725c846110bd52ecd97"><strong>antigravity-liquid-glass</strong></a> · fix(daemon): persist host lock in LOCALAPPD… <sub>(2026-12-07)</sub></li>
+          <li><a href="https://github.com/Udkam/ruzsa-square-difference-research/commit/75ffc523d44fa4e3634b060bfd77feaa730fd3d7"><strong>ruzsa-square-difference-research</strong></a> · Format AI Declaration and Competing Interes… <sub>(2026-12-07)</sub></li>
+          <li><a href="https://github.com/Udkam/ruzsa-square-difference-research/commit/0f1d727226faf2e2922d5e8f5a22d21046144410"><strong>ruzsa-square-difference-research</strong></a> · Expand manuscript to 7 theorems and certify… <sub>(2026-12-07)</sub></li>
+          <li><a href="https://github.com/Udkam/antigravity-liquid-glass/commit/395e9d4e1d797ab75ee4ddd46837265971174c69"><strong>antigravity-liquid-glass</strong></a> · assets: add 3 curated wallpapers (Close to… <sub>(2026-12-06)</sub></li>
+          <li><a href="https://github.com/Udkam/wukong-codex-theme/commit/4256ceefdadabb48ce356e86c882b9f24d078343"><strong>wukong-codex-theme</strong></a> · docs: finalize v0.18.18 and simplify routin… <sub>(2026-12-04)</sub></li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<!-- DYNAMIC-GRID:END -->
 
 <details>
   <summary>✨ <strong>Leave a Pulse</strong> — drop a note on this profile (powered by GitHub Actions)</summary>
