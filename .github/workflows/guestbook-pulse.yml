@@ -1,0 +1,56 @@
+name: Guestbook Pulse Interaction
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  record-pulse:
+    if: startsWith(github.event.issue.title, 'pulse:') || startsWith(github.event.issue.title, 'Pulse:')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Append visitor pulse to README
+        env:
+          PULSE_AUTHOR: ${{ github.event.issue.user.login }}
+          PULSE_TITLE: ${{ github.event.issue.title }}
+          PULSE_BODY: ${{ github.event.issue.body }}
+        run: node scripts/handle-pulse.mjs
+
+      - name: Commit updated guestbook
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git add README.md
+            git commit -m "chore(pulse): record greeting from @${{ github.event.issue.user.login }}"
+            git push
+          fi
+
+      - name: Thank visitor and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `✨ Thanks for leaving a pulse, @${context.payload.issue.user.login}! Your greeting is now live on the profile README.`
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });

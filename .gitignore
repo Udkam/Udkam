@@ -1,0 +1,5 @@
+# Local preview & scratch files (keep remote profile repo clean)
+preview.html
+.DS_Store
+Thumbs.db
+node_modules/
