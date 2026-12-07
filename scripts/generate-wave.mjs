@@ -19,30 +19,29 @@ const LEVEL_MAP = {
   FOURTH_QUARTILE: 4,
 };
 
+// Transparent Primer-native wave palettes (works cleanly on Dark Dimmed, Dark Default, Light)
 const PALETTES = {
   dark: {
-    bgTop: "#11161f",
-    bgBottom: "#0c1017",
-    border: "#262d38",
-    highlight: "#ffffff",
-    highlightOpacity: "0.08",
+    fill: "#ffffff",
+    fillOpacity: "0.024",
+    border: "#8b949e",
+    borderOpacity: "0.28",
     text: "#7d8590",
-    beamColor: "#38bdf8",
-    beamPeakOpacity: "0.14",
-    base: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
-    peak: ["#1f2e42", "#1e7a5a", "#17a98c", "#38bdf8", "#7dd3fc"],
+    beamColor: "#58a6ff",
+    beamPeakOpacity: "0.12",
+    base: ["rgba(139,148,158,0.13)", "#0e4429", "#006d32", "#26a641", "#39d353"],
+    peak: ["rgba(88,166,255,0.22)", "#1e7a5a", "#17a98c", "#38bdf8", "#7dd3fc"],
   },
   light: {
-    bgTop: "#ffffff",
-    bgBottom: "#f7f9fc",
+    fill: "#ffffff",
+    fillOpacity: "0.55",
     border: "#d0d7de",
-    highlight: "#ffffff",
-    highlightOpacity: "0.9",
+    borderOpacity: "0.95",
     text: "#656d76",
-    beamColor: "#0284c7",
-    beamPeakOpacity: "0.11",
-    base: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
-    peak: ["#d7e9fb", "#56d3b4", "#22b8cf", "#0ea5e9", "#0284c7"],
+    beamColor: "#0969da",
+    beamPeakOpacity: "0.10",
+    base: ["rgba(175,184,193,0.25)", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
+    peak: ["rgba(9,105,218,0.18)", "#56d3b4", "#22b8cf", "#0ea5e9", "#0284c7"],
   },
 };
 
@@ -101,17 +100,16 @@ function buildWaveSvg(cal, themeName) {
   const cols = weeks.length;
   const rows = 7;
 
-  const cellSize = 12;
+  const cellSize = 11.5;
   const gap = 3.5;
   const step = cellSize + gap;
-  const padX = 28;
-  const padTop = 22;
+  const padX = 27;
+  const padTop = 20;
   const gridW = cols * step - gap;
   const gridH = rows * step - gap;
   const width = Math.round(gridW + padX * 2);
-  const height = Math.round(gridH + padTop + 42);
+  const height = Math.round(gridH + padTop + 38);
 
-  // Diagonal mechanical keywave timing across 53 columns
   const sweepTravelSec = 4.4;
   const colStepSec = sweepTravelSec / Math.max(1, cols - 1);
   const rowStepSec = 0.028;
@@ -123,16 +121,15 @@ function buildWaveSvg(cal, themeName) {
       const lvl = LEVEL_MAP[days[r].contributionLevel] ?? (days[r].contributionCount > 0 ? 1 : 0);
       const x = (padX + c * step).toFixed(1);
       const y = (padTop + r * step).toFixed(1);
-      // Negative delay ensures animation is already alive on first paint
       const delay = (c * colStepSec + r * rowStepSec).toFixed(3);
       rects.push(
-        `<rect class="c l${lvl}" x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="2.6" style="animation-delay:${delay}s" />`,
+        `<rect class="c l${lvl}" x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="2.4" style="animation-delay:${delay}s" />`,
       );
     }
   }
 
   const formattedTotal = Number(cal.totalContributions || 0).toLocaleString("en-US");
-  const footerY = height - 14;
+  const footerY = height - 13;
   const legendStart = width - padX - 134;
 
   const legendBoxes = p.base
@@ -144,26 +141,19 @@ function buildWaveSvg(cal, themeName) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" fill="none" role="img" aria-label="${formattedTotal} GitHub contributions with pulse sweep wave">
   <defs>
-    <linearGradient id="waveBg" x1="0" y1="0" x2="0" y2="${height}" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="${p.bgTop}" />
-      <stop offset="100%" stop-color="${p.bgBottom}" />
-    </linearGradient>
     <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="${p.beamColor}" stop-opacity="0" />
       <stop offset="45%" stop-color="${p.beamColor}" stop-opacity="${p.beamPeakOpacity}" />
       <stop offset="55%" stop-color="#34d399" stop-opacity="${p.beamPeakOpacity}" />
       <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
     </linearGradient>
-    <clipPath id="panelClip">
-      <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="12" />
-    </clipPath>
     <clipPath id="gridClip">
       <rect x="${padX - 4}" y="${padTop - 4}" width="${gridW + 8}" height="${gridH + 8}" rx="6" />
     </clipPath>
   </defs>
 
   <style>
-    .mono { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .c {
       transform-box: fill-box;
       transform-origin: center;
@@ -179,27 +169,27 @@ function buildWaveSvg(cal, themeName) {
 
     @keyframes pulse0 {
       0%, 100% { fill: ${p.base[0]}; transform: scale(1); }
-      5% { fill: ${p.peak[0]}; transform: scale(1.06); }
+      5% { fill: ${p.peak[0]}; transform: scale(1.05); }
       14% { fill: ${p.base[0]}; transform: scale(1); }
     }
     @keyframes pulse1 {
       0%, 100% { fill: ${p.base[1]}; transform: translateY(0) scale(1); }
-      5% { fill: ${p.peak[1]}; transform: translateY(-1.1px) scale(1.14); }
+      5% { fill: ${p.peak[1]}; transform: translateY(-1.0px) scale(1.12); }
       15% { fill: ${p.base[1]}; transform: translateY(0) scale(1); }
     }
     @keyframes pulse2 {
       0%, 100% { fill: ${p.base[2]}; transform: translateY(0) scale(1); }
-      5% { fill: ${p.peak[2]}; transform: translateY(-1.4px) scale(1.18); }
+      5% { fill: ${p.peak[2]}; transform: translateY(-1.3px) scale(1.16); }
       16% { fill: ${p.base[2]}; transform: translateY(0) scale(1); }
     }
     @keyframes pulse3 {
       0%, 100% { fill: ${p.base[3]}; transform: translateY(0) scale(1); }
-      5% { fill: ${p.peak[3]}; transform: translateY(-1.7px) scale(1.22); }
+      5% { fill: ${p.peak[3]}; transform: translateY(-1.6px) scale(1.20); }
       17% { fill: ${p.base[3]}; transform: translateY(0) scale(1); }
     }
     @keyframes pulse4 {
       0%, 100% { fill: ${p.base[4]}; transform: translateY(0) scale(1); }
-      5% { fill: ${p.peak[4]}; transform: translateY(-2.0px) scale(1.25); }
+      5% { fill: ${p.peak[4]}; transform: translateY(-1.8px) scale(1.24); }
       18% { fill: ${p.base[4]}; transform: translateY(0) scale(1); }
     }
 
@@ -214,23 +204,17 @@ function buildWaveSvg(cal, themeName) {
     }
   </style>
 
-  <g clip-path="url(#panelClip)">
-    <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="12" fill="url(#waveBg)" />
-    <line x1="14" y1="1.5" x2="${width - 14}" y2="1.5" stroke="${p.highlight}" stroke-opacity="${p.highlightOpacity}" stroke-width="1" />
-  </g>
-  <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="12" stroke="${p.border}" stroke-width="1.2" />
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="7" fill="${p.fill}" fill-opacity="${p.fillOpacity}" stroke="${p.border}" stroke-opacity="${p.borderOpacity}" stroke-width="1" />
 
-  <!-- Ambient Sweep Light Curtain behind/over grid -->
   <g clip-path="url(#gridClip)">
     <rect class="beam" x="0" y="${padTop - 8}" width="110" height="${gridH + 16}" fill="url(#beamGrad)" />
   </g>
 
-  <!-- 53x7 Contribution Keywave Grid -->
   <g>
     ${rects.join("\n    ")}
   </g>
 
-  <text x="${padX}" y="${footerY}" class="mono" fill="${p.text}" font-size="10.5" letter-spacing="0.35">${formattedTotal} CONTRIBUTIONS · LAST 12 MONTHS</text>
+  <text x="${padX}" y="${footerY}" class="mono" fill="${p.text}" font-size="10.5" letter-spacing="0.3">${formattedTotal} CONTRIBUTIONS · LAST 12 MONTHS</text>
 
   <g transform="translate(${legendStart}, ${footerY - 8.5})">
     <text x="0" y="8" class="mono" fill="${p.text}" font-size="10">Less</text>

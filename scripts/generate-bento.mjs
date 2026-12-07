@@ -24,36 +24,38 @@ const LANG_COLORS = {
   CSS: "#563d7c",
 };
 
+// Transparent Primer-native palettes that blend seamlessly into
+// GitHub Dark Default, Dark Dimmed, High Contrast, and Light themes.
 const THEMES = {
   dark: {
-    bgTop: "#11161f",
-    bgBottom: "#0c1017",
-    border: "#262d38",
-    highlight: "#ffffff",
-    highlightOpacity: "0.09",
-    title: "#f0f6fc",
-    desc: "#9aa5b4",
+    fill: "#ffffff",
+    fillOpacity: "0.024",
+    border: "#8b949e",
+    borderOpacity: "0.28",
+    title: "#58a6ff",
+    desc: "#9198a1",
     meta: "#7d8590",
-    pillBg: "#172133",
-    pillBorder: "#2b4366",
+    pillFill: "#58a6ff",
+    pillFillOpacity: "0.10",
+    pillBorder: "#58a6ff",
+    pillBorderOpacity: "0.32",
     pillText: "#79c0ff",
-    arrow: "#6e7681",
     icon: "#8b949e",
   },
   light: {
-    bgTop: "#ffffff",
-    bgBottom: "#f7f9fc",
+    fill: "#ffffff",
+    fillOpacity: "0.55",
     border: "#d0d7de",
-    highlight: "#ffffff",
-    highlightOpacity: "0.9",
-    title: "#1f2328",
-    desc: "#57606a",
-    meta: "#6e7781",
-    pillBg: "#ddf4ff",
-    pillBorder: "#80ccff",
+    borderOpacity: "0.95",
+    title: "#0969da",
+    desc: "#59636e",
+    meta: "#656d76",
+    pillFill: "#0969da",
+    pillFillOpacity: "0.08",
+    pillBorder: "#0969da",
+    pillBorderOpacity: "0.28",
     pillText: "#0969da",
-    arrow: "#8c959f",
-    icon: "#57606a",
+    icon: "#656d76",
   },
 };
 
@@ -82,19 +84,18 @@ function escapeXml(text = "") {
 
 function charVisualWidth(ch) {
   const code = ch.codePointAt(0) || 0;
-  // CJK / full-width characters take roughly 2.05x Latin width
   if (
     (code >= 0x2e80 && code <= 0x9fff) ||
     (code >= 0xf900 && code <= 0xfaff) ||
     (code >= 0xff00 && code <= 0xffef) ||
     (code >= 0x3000 && code <= 0x303f)
   ) {
-    return 2.05;
+    return 2.02;
   }
   return 1;
 }
 
-function wrapLines(text = "", maxUnits = 46, maxLines = 2) {
+function wrapLines(text = "", maxUnits = 54, maxLines = 2) {
   const clean = text.replace(/\s+/g, " ").trim();
   if (!clean) return ["No description provided."];
 
@@ -105,7 +106,6 @@ function wrapLines(text = "", maxUnits = 46, maxLines = 2) {
   for (const ch of clean) {
     const w = charVisualWidth(ch);
     if (units + w > maxUnits) {
-      // Try clean word break for ASCII text
       const lastSpace = current.lastIndexOf(" ");
       if (lastSpace > current.length * 0.55 && w === 1) {
         lines.push(current.slice(0, lastSpace).trimEnd());
@@ -135,78 +135,56 @@ function wrapLines(text = "", maxUnits = 46, maxLines = 2) {
 
 function renderCardSvg(project, themeName) {
   const t = THEMES[themeName];
-  const accent = LANG_COLORS[project.language] || (themeName === "dark" ? "#38bdf8" : "#0969da");
+  const accent = LANG_COLORS[project.language] || (themeName === "dark" ? "#58a6ff" : "#0969da");
   const lines = wrapLines(project.description, 54, 2);
-  const titleText = project.name.length > 34 ? `${project.name.slice(0, 33)}…` : project.name;
+  const titleText = project.name.length > 33 ? `${project.name.slice(0, 32)}…` : project.name;
   const updated = (project.pushedAt || "").slice(0, 10);
 
-  // Release badge pill on top right
   const releaseTag = project.latestRelease || "";
-  const pillWidth = releaseTag ? Math.max(58, releaseTag.length * 7.2 + 20) : 0;
-  const pillX = 414 - pillWidth;
+  const pillWidth = releaseTag ? Math.max(52, Math.round(releaseTag.length * 6.8 + 18)) : 0;
+  const pillX = 400 - pillWidth;
 
   const langLabel = project.language || "Research";
   const starChunk = project.stars > 0 ? `   ★ ${project.stars}` : "";
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 142" width="432" height="142" fill="none" role="img" aria-label="${escapeXml(project.name)}">
-  <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="142" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="${t.bgTop}" />
-      <stop offset="100%" stop-color="${t.bgBottom}" />
-    </linearGradient>
-    <linearGradient id="topAccent" x1="18" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="${accent}" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
-    </linearGradient>
-    <clipPath id="cardClip">
-      <rect x="0.5" y="0.5" width="431" height="141" rx="12" />
-    </clipPath>
-  </defs>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 124" width="416" height="124" fill="none" role="img" aria-label="${escapeXml(project.name)}">
   <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   </style>
 
-  <g clip-path="url(#cardClip)">
-    <rect x="0.5" y="0.5" width="431" height="141" rx="12" fill="url(#cardBg)" />
-    <!-- Top subtle language accent hairline -->
-    <rect x="0" y="0" width="210" height="2" fill="url(#topAccent)" />
-    <!-- Subtle inner top glass highlight -->
-    <line x1="14" y1="1.5" x2="418" y2="1.5" stroke="${t.highlight}" stroke-opacity="${t.highlightOpacity}" stroke-width="1" />
-  </g>
-  <rect x="0.75" y="0.75" width="430.5" height="140.5" rx="11.75" stroke="${t.border}" stroke-width="1.2" />
+  <rect x="0.5" y="0.5" width="415" height="123" rx="7" fill="${t.fill}" fill-opacity="${t.fillOpacity}" stroke="${t.border}" stroke-opacity="${t.borderOpacity}" stroke-width="1" />
 
-  <!-- Repo icon -->
-  <g transform="translate(18, 22)" stroke="${t.icon}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h8A1.5 1.5 0 0 1 13 2.5v10a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 2 12.5v-10Z" />
-    <path d="M2 10.5h11" />
+  <!-- Minimal GitHub repo icon -->
+  <g transform="translate(16, 17)" stroke="${t.icon}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h7.5A1.5 1.5 0 0 1 12.5 2.5v9.5a1.5 1.5 0 0 1-1.5 1.5H3.5A1.5 1.5 0 0 1 2 12v-9.5Z" />
+    <path d="M2 10h10.5" />
   </g>
 
-  <!-- Repo title -->
-  <text x="39" y="34" class="sans" fill="${t.title}" font-size="14.5" font-weight="650" letter-spacing="-0.2">${escapeXml(titleText)}</text>
+  <!-- Repo name in GitHub link accent -->
+  <text x="36" y="28.5" class="sans" fill="${t.title}" font-size="14" font-weight="600">${escapeXml(titleText)}</text>
 
   ${
     releaseTag
       ? `<g>
-    <rect x="${pillX}" y="18" width="${pillWidth}" height="21" rx="10.5" fill="${t.pillBg}" stroke="${t.pillBorder}" stroke-width="1" />
-    <text x="${pillX + pillWidth / 2}" y="32" text-anchor="middle" class="mono" fill="${t.pillText}" font-size="10.5" font-weight="600">${escapeXml(releaseTag)}</text>
+    <rect x="${pillX}" y="14.5" width="${pillWidth}" height="19" rx="9.5" fill="${t.pillFill}" fill-opacity="${t.pillFillOpacity}" stroke="${t.pillBorder}" stroke-opacity="${t.pillBorderOpacity}" stroke-width="1" />
+    <text x="${pillX + pillWidth / 2}" y="27.5" text-anchor="middle" class="mono" fill="${t.pillText}" font-size="10.5" font-weight="500">${escapeXml(releaseTag)}</text>
   </g>`
-      : `<text x="412" y="33" text-anchor="end" class="sans" fill="${t.arrow}" font-size="14">↗</text>`
-  }
-
-  <!-- Description (2 lines max, CJK-safe wrapped) -->
-  <text x="18" y="65" class="sans" fill="${t.desc}" font-size="12.5" font-weight="400">${escapeXml(lines[0] || "")}</text>
-  ${
-    lines[1]
-      ? `<text x="18" y="85" class="sans" fill="${t.desc}" font-size="12.5" font-weight="400">${escapeXml(lines[1])}</text>`
       : ""
   }
 
-  <!-- Bottom divider & metadata -->
-  <line x1="18" y1="106" x2="414" y2="106" stroke="${t.border}" stroke-opacity="0.55" stroke-width="1" />
-  <circle cx="23" cy="123" r="4.5" fill="${accent}" />
-  <text x="35" y="127" class="sans" fill="${t.meta}" font-size="11.5" font-weight="500">${escapeXml(langLabel)}${escapeXml(starChunk)}</text>
-  <text x="414" y="127" text-anchor="end" class="mono" fill="${t.meta}" font-size="11">Updated ${escapeXml(updated)} ↗</text>
+  <!-- Clean 2-line description -->
+  <text x="16" y="55" class="sans" fill="${t.desc}" font-size="12" font-weight="400">${escapeXml(lines[0] || "")}</text>
+  ${
+    lines[1]
+      ? `<text x="16" y="73" class="sans" fill="${t.desc}" font-size="12" font-weight="400">${escapeXml(lines[1])}</text>`
+      : ""
+  }
+
+  <!-- Subtle footer metadata (no divider line, native Primer rhythm) -->
+  <circle cx="21" cy="102" r="4.5" fill="${accent}" />
+  <text x="32" y="106" class="sans" fill="${t.meta}" font-size="11.5" font-weight="400">${escapeXml(langLabel)}${escapeXml(starChunk)}</text>
+  <text x="400" y="106" text-anchor="end" class="mono" fill="${t.meta}" font-size="10.5">${escapeXml(updated)}</text>
 </svg>
 `;
 }
@@ -252,7 +230,6 @@ export async function generateBento() {
     await writeFile(path.join(cardsDir, `card-${idx}-light.svg`), renderCardSvg(enriched[i], "light"), "utf8");
   }
 
-  // Build borderless 2x2 clickable Bento grid HTML for README.md
   const cardLink = (proj, idx) =>
     `<a href="${proj.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-${idx}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-${idx}-light.svg" /><img alt="${escapeXml(proj.name)}" src="./assets/cards/card-${idx}-dark.svg" width="49%" /></picture></a>`;
 
