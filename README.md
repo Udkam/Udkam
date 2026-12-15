@@ -10,20 +10,20 @@
     <tr>
       <td valign="top">
         <ul>
+          <li><a href="https://github.com/Udkam/wukong-codex-theme/releases/tag/v0.18.20"><strong>wukong-codex-theme</strong> <code>v0.18.20</code></a> · 2026-12-14</li>
           <li><a href="https://github.com/Udkam/wukong-codex-theme/releases/tag/v0.18.19"><strong>wukong-codex-theme</strong> <code>v0.18.19</code></a> · 2026-12-12</li>
           <li><a href="https://github.com/Udkam/antigravity-liquid-glass/releases/tag/v1.3.1"><strong>antigravity-liquid-glass</strong> <code>v1.3.1</code></a> · 2026-12-07</li>
           <li><a href="https://github.com/Udkam/antigravity-liquid-glass/releases/tag/v1.3.0"><strong>antigravity-liquid-glass</strong> <code>v1.3.0</code></a> · 2026-12-07</li>
           <li><a href="https://github.com/Udkam/antigravity-liquid-glass/releases/tag/v1.2.1"><strong>antigravity-liquid-glass</strong> <code>v1.2.1</code></a> · 2026-12-07</li>
-          <li><a href="https://github.com/Udkam/ruzsa-square-difference-research/releases/tag/v0.2.0"><strong>ruzsa-square-difference-research</strong> <code>v0.2.0</code></a> · 2026-12-07</li>
         </ul>
       </td>
       <td valign="top">
         <ul>
+          <li><a href="https://github.com/Udkam/MyWeb/commit/0ef035fe9b64b0f5a7ad023033a9f5cce8e0453d"><strong>MyWeb</strong></a> · Index the two retained MyWeb projects witho… <sub>(2026-12-15)</sub></li>
+          <li><a href="https://github.com/Udkam/embernight/commit/c6e61a0e48a072e9e0da0bc21d5bd697d0284f05"><strong>embernight</strong></a> · Add optional target lock, remappable contro… <sub>(2026-12-15)</sub></li>
+          <li><a href="https://github.com/Udkam/embernight/commit/214da1fdcd45be96003b0dc50e4b181991f0c4fe"><strong>embernight</strong></a> · Keep the current Embernight prologue and it… <sub>(2026-12-15)</sub></li>
+          <li><a href="https://github.com/Udkam/wukong-codex-theme/commit/1903a590acbe512a73d8caf9b24f38149b757cd8"><strong>wukong-codex-theme</strong></a> · release: ship v0.18.20 with fixed wallpaper… <sub>(2026-12-14)</sub></li>
           <li><a href="https://github.com/Udkam/wukong-codex-theme/commit/8a769d2dc5a3b999d5fc1495fb16dfe7ce50170c"><strong>wukong-codex-theme</strong></a> · docs: link the published v0.18.19 Windows r… <sub>(2026-12-12)</sub></li>
-          <li><a href="https://github.com/Udkam/wukong-codex-theme/commit/532524815c305b193d7270d8d54f0ebb88c0c558"><strong>wukong-codex-theme</strong></a> · release: ship v0.18.19 for the Codex Store… <sub>(2026-12-12)</sub></li>
-          <li><a href="https://github.com/Udkam/antigravity-liquid-glass/commit/01b616e67a76661c52d29608677dad6e7067dd5e"><strong>antigravity-liquid-glass</strong></a> · polish: compact bottom-right tabbed Liquid… <sub>(2026-12-07)</sub></li>
-          <li><a href="https://github.com/Udkam/antigravity-liquid-glass/commit/071c8d3c227cf6952a8dc89a2a29a83bfcf45f43"><strong>antigravity-liquid-glass</strong></a> · feat: add Alt+G control panel, cross-fade,… <sub>(2026-12-07)</sub></li>
-          <li><a href="https://github.com/Udkam/ruzsa-square-difference-research/commit/75ffc523d44fa4e3634b060bfd77feaa730fd3d7"><strong>ruzsa-square-difference-research</strong></a> · Format AI Declaration and Competing Interes… <sub>(2026-12-07)</sub></li>
         </ul>
       </td>
     </tr>
